@@ -1,0 +1,11 @@
+services:
+  paste:
+    container_name: copybin
+    image: node:25-alpine
+    working_dir: /app
+    volumes:
+      - ./index.js:/app/index.js:ro
+    command: node index.js
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
